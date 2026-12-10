@@ -11,6 +11,7 @@
         :root {
             --toxic-green: #39ff14;
             --neon-red: #ff003c;
+            --neon-cyan: #00e5ff;
             --hazard-yellow: #f5c518;
             --dark-bg: #050505;
             --text-main: #e0e0e0;
@@ -428,7 +429,19 @@
             outline: none;
         }
         .form-input:focus, .form-select:focus { border-color: var(--toxic-green); }
-        .feedback-msg { margin-top: 12px; font-size: 13px; text-align: center; }
+        
+        .feedback-msg { 
+            margin-top: 12px; 
+            font-size: 13px; 
+            text-align: center; 
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+        }
+        .feedback-msg.success { color: var(--neon-cyan); border: 1px solid var(--neon-cyan); text-shadow: 0 0 10px rgba(0, 229, 255, 0.5); }
+        .feedback-msg.error { color: var(--neon-red); border: 1px solid var(--neon-red); text-shadow: 0 0 10px rgba(255, 0, 60, 0.5); }
 
         .toast {
             position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px);
@@ -439,30 +452,31 @@
         }
         .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+        /* RESPONSIVE AJUSTADO */
         @media (max-width: 900px) {
             body {
                 background-position: 75% top; 
                 background-size: 180% auto;
                 align-items: flex-start;
-                padding: 300px 16px 24px 16px;
+                padding: 100px 16px 24px 16px;
                 justify-content: center;
             }
             .app { max-width: 100%; }
-            
+
             #modal-notify .modal {
                 background-position: center top;
                 background-size: 120% auto;
-                padding: 20px;
+                padding: 30px 20px;
             }
-            #modal-notify .form-group,
-            #modal-notify .btn-notify,
-            #modal-notify .modal-title {
-                max-width: 100%;
-                margin-top: 180px;
-                text-align: center;
+            #modal-notify form {
+                margin-top: 200px; /* Empuja el formulario hacia abajo para no tapar la cima de la consola */
+                padding: 15px;
+                background: rgba(5, 5, 5, 0.6); /* Fondo sutil en móvil para legibilidad */
+                backdrop-filter: blur(4px);
+                border-radius: 8px;
             }
             #modal-notify .modal-title {
-                margin-top: 20px;
+                margin-top: 10px;
             }
 
             #modal-info .modal {
@@ -476,7 +490,7 @@
                 max-width: 100%;
                 background: rgba(5, 5, 5, 0.85);
                 backdrop-filter: blur(4px);
-                margin-top: 220px;
+                margin-top: 220px; /* Deja ver la imagen arriba */
                 height: auto;
                 max-height: calc(90vh - 240px);
                 padding: 16px;
@@ -762,7 +776,8 @@
             const feedback = document.getElementById('order-feedback');
 
             if (!formToken) {
-                feedback.innerHTML = '<span style="color:var(--neon-red);">❌ Token no disponible. Cerrá y reabrí el modal.</span>';
+                feedback.className = 'feedback-msg error';
+                feedback.innerHTML = '❌ Token no disponible. Cerrá y reabrí el modal.';
                 return;
             }
 
@@ -771,20 +786,24 @@
             const contact = document.getElementById('order-contact').value.trim();
 
             if (!/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(wallet)) {
-                feedback.innerHTML = '<span style="color:var(--neon-red);">❌ Dirección TRON inválida.</span>';
+                feedback.className = 'feedback-msg error';
+                feedback.innerHTML = '❌ Dirección TRON inválida.';
                 return;
             }
             if (!/^[a-fA-F0-9]{64}$/.test(txid)) {
-                feedback.innerHTML = '<span style="color:var(--neon-red);">❌ TXID inválido (debe tener 64 caracteres).</span>';
+                feedback.className = 'feedback-msg error';
+                feedback.innerHTML = '❌ TXID inválido (debe tener 64 caracteres).';
                 return;
             }
             if (contact.length < 3) {
-                feedback.innerHTML = '<span style="color:var(--neon-red);">❌ Indicá un contacto válido.</span>';
+                feedback.className = 'feedback-msg error';
+                feedback.innerHTML = '❌ Indicá un contacto válido.';
                 return;
             }
 
             btn.disabled = true;
             btn.textContent = 'ENVIANDO...';
+            feedback.className = 'feedback-msg';
             feedback.innerHTML = '';
 
             const payload = {
@@ -805,14 +824,17 @@
                 const data = await res.json();
                 
                 if (data.ok) {
-                    feedback.innerHTML = '<span style="color:var(--neon-red); font-weight:bold; text-shadow: 0 0 10px rgba(255,0,60,0.8);">✅ Pedido recibido. La energía se delegará en breve.</span>';
+                    feedback.className = 'feedback-msg success';
+                    feedback.innerHTML = '✅ Pedido recibido. La energía se delegará en breve.';
                     document.getElementById('energy-order-form').reset();
                     formToken = null;
                 } else {
-                    feedback.innerHTML = `<span style="color:var(--neon-red);">❌ ${data.error || 'Error desconocido'}</span>`;
+                    feedback.className = 'feedback-msg error';
+                    feedback.innerHTML = `❌ ${data.error || 'Error desconocido'}`;
                 }
             } catch (err) {
-                feedback.innerHTML = '<span style="color:var(--neon-red);">❌ Error de conexión. Guardá el TXID y avisame.</span>';
+                feedback.className = 'feedback-msg error';
+                feedback.innerHTML = '❌ Error de conexión. Guardá el TXID y avisame.';
             } finally {
                 btn.disabled = false;
                 btn.textContent = 'VALIDAR Y COMPRAR';
