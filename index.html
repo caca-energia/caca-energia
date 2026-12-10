@@ -805,7 +805,7 @@
                 const data = await res.json();
                 
                 if (data.ok) {
-                    feedback.innerHTML = '<span style="color:var(--toxic-green);">✅ Pedido recibido. La energía se delegará en breve.</span>';
+                    feedback.innerHTML = '<span style="color:var(--neon-red); font-weight:bold; text-shadow: 0 0 10px rgba(255,0,60,0.8);">✅ Pedido recibido. La energía se delegará en breve.</span>';
                     document.getElementById('energy-order-form').reset();
                     formToken = null;
                 } else {
