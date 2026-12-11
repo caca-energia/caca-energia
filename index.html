@@ -709,11 +709,11 @@
             <div class="selector-section">
                 <span class="selector-label">1. Selecciona el paquete:</span>
                 <div class="energy-options">
-                    <button class="energy-btn active" onclick="selectEnergy(65000, 3.5, this)">
-                        65K ENERGY<br><span style="font-size:11px;color:#aaa;">(3.5 TRX)</span>
+                    <button class="energy-btn active" onclick="selectEnergy(65000, 3.0, this)">
+                        65K ENERGY<br><span style="font-size:11px;color:#aaa;">(3 TRX)</span>
                     </button>
-                    <button class="energy-btn" onclick="selectEnergy(131000, 7.0, this)">
-                        131K ENERGY<br><span style="font-size:11px;color:#aaa;">(7 TRX)</span>
+                    <button class="energy-btn" onclick="selectEnergy(131000, 6.0, this)">
+                        131K ENERGY<br><span style="font-size:11px;color:#aaa;">(6 TRX)</span>
                     </button>
                 </div>
             </div>
@@ -908,7 +908,7 @@
         setInterval(fetchStock, 30000);
 
         let selectedEnergy = 65000;
-        let selectedPrice = 3.5;
+        let selectedPrice = 3.0;
         let formToken = null;
 
         function selectEnergy(energy, price, btnElement) {
