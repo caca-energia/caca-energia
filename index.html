@@ -197,10 +197,36 @@
         }
         .btn-notify:hover { background: #ff1a53; box-shadow: 0 0 30px rgba(255, 0, 60, 0.6); }
 
-        .btn-info {
-            width: 100%;
+        .btn-sr {
+            flex: 1;
             padding: 12px;
-            margin-top: 12px;
+            background: rgba(160, 32, 240, 0.1);
+            color: #d8b4fe;
+            border: 1px dashed #a020f0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-align: center;
+        }
+        .btn-sr:hover {
+            background: rgba(160, 32, 240, 0.2);
+            border-color: #d8b4fe;
+            box-shadow: 0 0 15px rgba(160, 32, 240, 0.4);
+            color: #fff;
+        }
+
+        .btn-info {
+            flex: 1;
+            padding: 12px;
             background: rgba(0, 0, 0, 0.4);
             color: var(--text-dim);
             border: 1px dashed #444;
@@ -211,11 +237,21 @@
             text-transform: uppercase;
             letter-spacing: 1px;
             transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
         }
         .btn-info:hover {
             color: var(--toxic-green);
             border-color: var(--toxic-green);
             background: rgba(57, 255, 20, 0.05);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
         }
 
         .modal-overlay {
@@ -283,15 +319,12 @@
             background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
-            
             border-radius: 8px;
             border: 1px solid var(--neon-red);
-            
             padding: 60px 50px; 
             max-width: 1000px; 
             width: 95%; 
             min-height: 600px; 
-            
             position: relative;
             box-shadow: 0 0 80px rgba(255, 0, 60, 0.4), inset 0 0 40px rgba(0,0,0,0.9);
             max-height: 90vh;
@@ -344,15 +377,12 @@
             background-size: cover;
             background-position: center right;
             background-repeat: no-repeat;
-            
             border-radius: 8px;
             border: 1px solid var(--neon-red);
-            
             padding: 60px; 
             max-width: 98vw; 
             width: 1350px; 
             height: 85vh; 
-            
             box-shadow: 0 0 50px rgba(255, 0, 60, 0.3), inset 0 0 30px rgba(0,0,0,0.8);
             overflow-y: hidden; 
         }
@@ -361,11 +391,9 @@
             color: var(--text-main);
             font-size: 14px;
             line-height: 1.7;
-            
             max-width: 480px; 
             margin-left: 0; 
             padding-left: 20px;
-            
             background: transparent; 
             backdrop-filter: none;
             -webkit-backdrop-filter: none;
@@ -376,7 +404,6 @@
             box-shadow: none;
             height: 100%; 
             overflow-y: auto; 
-            
             text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.9), 0 0 15px rgba(0, 0, 0, 0.7);
         }
         .info-content::-webkit-scrollbar { width: 4px; }
@@ -454,7 +481,123 @@
         }
         .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-        /* RESPONSIVE AJUSTADO */
+        #modal-sr .modal {
+            background-color: #050505;
+            background-image: url('assets/sr.png');
+            background-size: cover;
+            background-position: center right;
+            background-repeat: no-repeat;
+            border-radius: 8px;
+            border: 2px solid var(--toxic-green);
+            padding: 0; 
+            max-width: 1100px; 
+            width: 95%; 
+            height: 600px; 
+            box-shadow: 0 0 50px rgba(57, 255, 20, 0.2), inset 0 0 30px rgba(0,0,0,0.8);
+            overflow: hidden;
+        }
+
+        #modal-sr .modal-close {
+            background: rgba(0,0,0,0.7);
+            border-color: var(--toxic-green);
+            color: var(--toxic-green);
+        }
+        #modal-sr .modal-close:hover { background: var(--toxic-green); color: #000; }
+
+        .sr-text-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            padding: 50px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            background: linear-gradient(to right, rgba(5, 5, 5, 0.95) 60%, rgba(5, 5, 5, 0) 100%);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .sr-title {
+            color: var(--toxic-green);
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            line-height: 1.1;
+            border-left: 4px solid var(--neon-red);
+            padding-left: 15px;
+        }
+
+        .sr-subtitle {
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            font-weight: bold;
+        }
+
+        .sr-instructions {
+            list-style: none;
+            margin-bottom: 35px;
+            font-size: 14px;
+            color: #ccc;
+            line-height: 1.6;
+        }
+        
+        .sr-instructions li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .sr-instructions li::before {
+            content: '⚡';
+            position: absolute;
+            left: 0;
+            color: var(--hazard-yellow);
+            font-size: 16px;
+        }
+
+        .sr-instructions strong {
+            color: var(--toxic-green);
+        }
+
+        .btn-vote-action {
+            display: inline-block;
+            background: var(--toxic-green);
+            color: #000;
+            padding: 15px 30px;
+            font-family: inherit;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            text-transform: uppercase;
+            border-radius: 4px;
+            border: 2px solid var(--toxic-green);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-vote-action:hover {
+            background: #000;
+            color: var(--toxic-green);
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.8);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 1024px) {
+            #modal-info .modal {
+                width: 100%;
+                height: 90vh;
+                padding: 40px;
+            }
+        }
+
         @media (max-width: 900px) {
             body {
                 background-position: 75% top; 
@@ -471,9 +614,9 @@
                 padding: 30px 20px;
             }
             #modal-notify form {
-                margin-top: 200px; /* Empuja el formulario hacia abajo para no tapar la cima de la consola */
+                margin-top: 200px; 
                 padding: 15px;
-                background: rgba(5, 5, 5, 0.6); /* Fondo sutil en móvil para legibilidad */
+                background: rgba(5, 5, 5, 0.6); 
                 backdrop-filter: blur(4px);
                 border-radius: 8px;
             }
@@ -492,12 +635,55 @@
                 max-width: 100%;
                 background: rgba(5, 5, 5, 0.85);
                 backdrop-filter: blur(4px);
-                margin-top: 220px; /* Deja ver la imagen arriba */
+                margin-top: 220px; 
                 height: auto;
                 max-height: calc(90vh - 240px);
                 padding: 16px;
                 border-radius: 8px;
                 text-shadow: none;
+            }
+
+            #modal-sr .modal {
+                height: 85vh;
+                background-position: center top; 
+                background-size: cover;
+            }
+            .sr-text-container {
+                width: 100%;
+                height: 60%;
+                top: auto;
+                bottom: 0;
+                padding: 20px 30px;
+                background: linear-gradient(to top, rgba(5, 5, 5, 0.98) 85%, rgba(5, 5, 5, 0) 100%);
+                align-items: center;
+                text-align: center;
+            }
+            .sr-title {
+                font-size: 22px;
+                border-left: none;
+                border-bottom: 3px solid var(--neon-red);
+                padding-left: 0;
+                padding-bottom: 10px;
+            }
+            .sr-instructions { text-align: left; font-size: 13px; margin-bottom: 20px; }
+            .btn-vote-action { width: 100%; text-align: center; padding: 12px; font-size: 16px; }
+        }
+
+        @media (max-width: 500px) {
+            .card { padding: 20px; }
+            .card-header h1 { font-size: 18px; }
+            .button-group { flex-direction: column; gap: 8px; }
+            .btn-sr, .btn-info { padding: 14px 10px; font-size: 11px; }
+            .payment-box { flex-direction: column; text-align: center; }
+            .address-info { width: 100%; }
+            .sr-title { font-size: 18px; }
+            .sr-subtitle { font-size: 14px; }
+            .sr-text-container { padding: 15px; }
+        }
+
+        @media (max-height: 700px) {
+            #modal-sr .modal {
+                height: 90vh;
             }
         }
     </style>
@@ -575,9 +761,14 @@
                 </a>
             </div>
 
-            <button class="btn-info" onclick="openModal('info')">
-                ¿Qué es CACA-ENERGIA?
-            </button>
+            <div class="button-group">
+                <button class="btn-sr" onclick="openModal('sr')">
+                    Super Representante
+                </button>
+                <button class="btn-info" onclick="openModal('info')">
+                    ¿Qué es CACA-ENERGIA?
+                </button>
+            </div>
 
         </div>
     </div>
@@ -619,7 +810,6 @@
                         Contactar Soporte
                     </a>
                 </div>
-
             </form>
             <div id="order-feedback" class="feedback-msg"></div>
         </div>
@@ -663,6 +853,28 @@
                 <div class="info-quote">
                     CACA-ENERGIA: una marca deliberadamente absurda para un negocio que opera con recursos reales, liquidez y rentabilidad.
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-sr">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('sr')">✕</button>
+            
+            <div class="sr-text-container">
+                <h2 class="sr-title">¡HORA DE VOTAR!</h2>
+                <p class="sr-subtitle">No dejes que el caos tóxico se apodere de TRON. Vota por <strong>BRUTUS</strong> como Super Representante.</p>
+                
+                <ul class="sr-instructions">
+                    <li>Abrí <strong>TronScan.org</strong> y conecta tu billetera.</li>
+                    <li>Stakea TRX para obtener <strong>TP (Tron Power)</strong>.</li>
+                    <li>Busca <strong>Brutus</strong> en la lista de SR y dale tus votos.</li>
+                    <li>Un voto menos para las mascotas de Sun es un voto para mejorar la red.</li>
+                </ul>
+
+                <a href="https://tronscan.org/#/sr/votes" target="_blank" class="btn-vote-action">
+                    ⚡ VOTAR AHORA 
+                </a>
             </div>
         </div>
     </div>
@@ -735,10 +947,10 @@
             if (panel.style.display === 'none' || panel.style.display === '') {
                 panel.style.display = 'block';
                 panel.style.animation = 'fadeIn 0.3s ease-in-out';
-                icon.textContent = '🔻'; // Cambia a flecha hacia abajo
+                icon.textContent = '🔻'; 
             } else {
                 panel.style.display = 'none';
-                icon.textContent = '🔺'; // Cambia a flecha hacia arriba
+                icon.textContent = '🔺'; 
             }
         }
 
