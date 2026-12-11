@@ -67,7 +67,7 @@
             border: 1px solid #222;
             border-radius: 8px;
             padding: 12px 16px;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
             font-size: 13px;
             transition: border-color 0.3s;
         }
@@ -89,16 +89,11 @@
             100% { opacity: 0.6; }
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
         .card-header {
             text-align: center;
             margin-bottom: 24px;
-            border-bottom: 1px solid rgba(57, 255, 20, 0.2);
             padding-bottom: 16px;
+            border-bottom: 1px solid rgba(57, 255, 20, 0.2); /* Única línea del encabezado */
         }
         .card-header h1 {
             color: var(--toxic-green);
@@ -109,16 +104,26 @@
         }
         .card-header p { color: var(--text-dim); font-size: 12px; line-height: 1.4; }
 
-        .selector-section { margin-bottom: 24px; }
-        .selector-label { font-size: 12px; color: var(--text-main); margin-bottom: 8px; display: block; font-weight: bold; }
+        /* Estilos para las secciones (Paso 1, 2, 3) */
+        .selector-section { margin-bottom: 20px; }
+        
+        .selector-label { 
+            font-size: 12px; 
+            color: var(--text-main); 
+            margin-bottom: 10px; 
+            display: block; 
+            font-weight: bold; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
         
         .energy-options { display: flex; gap: 10px; margin-bottom: 12px; }
-        
+
         .energy-btn {
             flex: 1;
             background: rgba(0, 0, 0, 0.6);
             border: 1px solid #333;
-            padding: 12px;
+            padding: 14px;
             border-radius: 6px;
             color: #aaa;
             font-family: inherit;
@@ -140,15 +145,15 @@
             background: rgba(0, 0, 0, 0.5);
             border: 1px solid #222;
             border-radius: 8px;
-            padding: 20px;
+            padding: 16px;
             display: flex;
-            gap: 20px;
+            gap: 16px;
             align-items: center;
             flex-wrap: wrap;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
-        .qr-container { background: #fff; padding: 8px; border-radius: 8px; flex-shrink: 0; }
-        .qr-container img { width: 120px; height: 120px; display: block; }
+        .qr-container { background: #fff; padding: 6px; border-radius: 8px; flex-shrink: 0; }
+        .qr-container img { width: 100px; height: 100px; display: block; }
         
         .address-info { flex: 1; min-width: 180px; }
         .address-label { font-size: 10px; color: #666; letter-spacing: 1px; margin-bottom: 4px; }
@@ -197,8 +202,58 @@
         }
         .btn-notify:hover { background: #ff1a53; box-shadow: 0 0 30px rgba(255, 0, 60, 0.6); }
 
+        /* Grupo de botones inferiores con línea divisoria */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px dashed rgba(57, 255, 20, 0.3);
+        }
+        
+        .btn-bot, .btn-info {
+            flex: 1 1 calc(50% - 5px);
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-bot {
+            background: rgba(0, 136, 204, 0.1);
+            color: #0088cc;
+            border: 1px solid #0088cc;
+        }
+        .btn-bot:hover {
+            background: rgba(0, 136, 204, 0.2);
+            box-shadow: 0 0 15px rgba(0, 136, 204, 0.4);
+            color: #fff;
+        }
+
+        .btn-info {
+            background: rgba(0, 0, 0, 0.4);
+            color: var(--text-dim);
+            border: 1px dashed #444;
+        }
+        .btn-info:hover {
+            color: var(--toxic-green);
+            border-color: var(--toxic-green);
+            background: rgba(57, 255, 20, 0.05);
+        }
+
         .btn-sr {
-            flex: 1;
+            flex: 1 1 100%;
+            width: 100%;
             padding: 12px;
             background: rgba(160, 32, 240, 0.1);
             color: #d8b4fe;
@@ -215,7 +270,6 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            text-align: center;
         }
         .btn-sr:hover {
             background: rgba(160, 32, 240, 0.2);
@@ -224,36 +278,32 @@
             color: #fff;
         }
 
-        .btn-info {
-            flex: 1;
-            padding: 12px;
-            background: rgba(0, 0, 0, 0.4);
-            color: var(--text-dim);
-            border: 1px dashed #444;
-            border-radius: 6px;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.2s;
+        .btn-sos-floating {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 0, 60, 0.1);
+            border: 2px solid var(--neon-red);
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            text-align: center;
+            font-size: 28px;
+            text-decoration: none;
+            color: #fff;
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.5);
+            transition: all 0.3s;
+            z-index: 1000;
         }
-        .btn-info:hover {
-            color: var(--toxic-green);
-            border-color: var(--toxic-green);
-            background: rgba(57, 255, 20, 0.05);
+        .btn-sos-floating:hover {
+            background: var(--neon-red);
+            box-shadow: 0 0 30px rgba(255, 0, 60, 0.8);
+            transform: scale(1.1);
         }
 
-        .button-group {
-            display: flex;
-            gap: 10px;
-            margin-top: 12px;
-        }
-
+        /* MODALES (se mantienen igual) */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -372,7 +422,7 @@
         #modal-info .modal {
             background-color: #050505;
             background-image: 
-                linear-gradient(to right, rgba(5,5,5,0.95) 0%, rgba(5,5,5,0.85) 40%, transparent 70%),
+                linear-gradient(to right, rgba(5,5,5,0.95) 0%, rgba(5,5,5,0.85) 0%, transparent 70%),
                 url('assets/fondo_modal.png');
             background-size: cover;
             background-position: center right;
@@ -387,25 +437,46 @@
             overflow-y: hidden; 
         }
 
+        #modal-bot .modal {
+            background-color: #050505;
+            background-image: 
+                linear-gradient(to right, rgba(5,5,5,0.98) 0%, rgba(5,5,5,0.98) 0%, rgba(5,5,5,0.8) 0%, transparent 70%),
+                url('assets/bg-caca-bot.png');
+            background-size: cover;
+            background-position: center right;
+            background-repeat: no-repeat;
+            border-radius: 8px;
+            border: 1px solid #0088cc;
+            padding: 60px; 
+            max-width: 98vw; 
+            width: 1350px; 
+            height: 85vh; 
+            box-shadow: 0 0 50px rgba(0, 136, 204, 0.3), inset 0 0 30px rgba(0,0,0,0.8);
+            overflow-y: hidden; 
+        }
+
         .info-content {
             color: var(--text-main);
             font-size: 14px;
             line-height: 1.7;
-            max-width: 480px; 
+            
+            max-width: 420px; 
             margin-left: 0; 
-            padding-left: 20px;
+            padding-left: 0; 
+            padding-right: 20px; 
+            
             background: transparent; 
             backdrop-filter: none;
             -webkit-backdrop-filter: none;
             padding-top: 0;
             padding-bottom: 0;
-            padding-right: 20px; 
             border: none;
             box-shadow: none;
             height: 100%; 
             overflow-y: auto; 
             text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.9), 0 0 15px rgba(0, 0, 0, 0.7);
         }
+
         .info-content::-webkit-scrollbar { width: 4px; }
         .info-content::-webkit-scrollbar-track { background: transparent; }
         .info-content::-webkit-scrollbar-thumb { background: var(--toxic-green); border-radius: 4px; }
@@ -516,7 +587,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: flex-start;
-            background: linear-gradient(to right, rgba(5, 5, 5, 0.95) 60%, rgba(5, 5, 5, 0) 100%);
+            background: linear-gradient(to right, rgba(5, 5, 5, 0.95) 0%, rgba(5, 5, 5, 0) 70%);
             text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
         }
 
@@ -591,7 +662,8 @@
         }
 
         @media (max-width: 1024px) {
-            #modal-info .modal {
+            #modal-info .modal,
+            #modal-bot .modal {
                 width: 100%;
                 height: 90vh;
                 padding: 40px;
@@ -624,7 +696,8 @@
                 margin-top: 10px;
             }
 
-            #modal-info .modal {
+            #modal-info .modal,
+            #modal-bot .modal {
                 background-position: center top; 
                 background-size: 120% auto;
                 padding: 20px;
@@ -654,7 +727,7 @@
                 top: auto;
                 bottom: 0;
                 padding: 20px 30px;
-                background: linear-gradient(to top, rgba(5, 5, 5, 0.98) 85%, rgba(5, 5, 5, 0) 100%);
+                background: linear-gradient(to top, rgba(5, 5, 5, 0.98) 30%, rgba(5, 5, 5, 0) 70%);
                 align-items: center;
                 text-align: center;
             }
@@ -672,8 +745,15 @@
         @media (max-width: 500px) {
             .card { padding: 20px; }
             .card-header h1 { font-size: 18px; }
+            
             .button-group { flex-direction: column; gap: 8px; }
-            .btn-sr, .btn-info { padding: 14px 10px; font-size: 11px; }
+            .button-group .btn-bot,
+            .button-group .btn-info,
+            .button-group .btn-sr {
+                width: 100%;
+                flex: 1 1 100%;
+            }
+            
             .payment-box { flex-direction: column; text-align: center; }
             .address-info { width: 100%; }
             .sr-title { font-size: 18px; }
@@ -738,40 +818,24 @@
                 ⚠️ NOTIFICAR PAGO
             </button>
 
-            <div style="text-align: center; margin-top: 15px;">
-                <button type="button" id="btn-toggle-support" onclick="toggleSupport()" style="background: none; border: none; color: var(--text-dim); font-family: inherit; font-size: 11px; cursor: pointer; text-decoration: underline; transition: color 0.2s;" onmouseover="this.style.color='var(--toxic-green)'" onmouseout="this.style.color='var(--text-dim)'">
-                    ¿Problemas con tu pago? Contactar Soporte <span id="support-icon">🔺</span>
-                </button>
-            </div>
-
-            <div id="support-panel" style="display: none; margin-top: 10px; background: rgba(0,0,0,0.6); border: 1px solid rgba(57, 255, 20, 0.2); border-radius: 8px; padding: 16px; text-align: center;">
-                <div style="display: flex; align-items: center; justify-content: center; gap: 15px;">
-                    <div style="width: 40px; height: 40px; border-radius: 50%; overflow: hidden; border: 1px solid var(--neon-red); box-shadow: 0 0 15px rgba(255, 0, 60, 0.4); flex-shrink: 0;">
-                        <img src="assets/profile.png" alt="Soporte" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-                    </div>
-                    
-                    <div style="text-align: left;">
-                        <div style="color: #fff; font-weight: bold; font-size: 13px;">Soporte CACA-ENERGIA</div>
-                        <div style="color: var(--text-dim); font-size: 11px;">Respuesta en menos de 1 hora</div>
-                    </div>
-                </div>
-
-                <a href="https://t.me/Cvg_1995" target="_blank" style="display: block; margin-top: 15px; padding: 12px; background: rgba(57, 255, 20, 0.1); border: 1px solid var(--toxic-green); color: var(--toxic-green); text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 13px; transition: all 0.2s;" onmouseover="this.style.background='rgba(57, 255, 20, 0.2)'" onmouseout="this.style.background='rgba(57, 255, 20, 0.1)'">
-                    💬 Hablar por Telegram
-                </a>
-            </div>
-
             <div class="button-group">
-                <button class="btn-sr" onclick="openModal('sr')">
-                    Super Representante
+                <button class="btn-bot" onclick="openModal('bot')">
+                    🤖 Bot
                 </button>
                 <button class="btn-info" onclick="openModal('info')">
                     ¿Qué es CACA-ENERGIA?
+                </button>
+                <button class="btn-sr" onclick="openModal('sr')">
+                    Super Representante
                 </button>
             </div>
 
         </div>
     </div>
+
+    <a href="https://t.me/Cvg_1995" target="_blank" class="btn-sos-floating" title="Soporte 24/7">
+        🆘
+    </a>
 
     <div class="toast" id="toast"></div>
 
@@ -879,6 +943,34 @@
         </div>
     </div>
 
+    <div class="modal-overlay" id="modal-bot">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('bot')">✕</button>
+            
+            <div class="info-content">
+                <div class="modal-title" style="border:none; margin-bottom:20px; text-align:left; padding:0; font-size:22px; color: #0088cc; text-shadow: 0 0 10px rgba(0, 136, 204, 0.5);">
+                    CACA-ENERGIA BOT
+                </div>
+                
+                <h3 style="border-left-color: #0088cc; text-shadow: 0 0 10px rgba(0, 136, 204, 0.8);">¿Por qué usar el bot?</h3>
+                <p>El bot de Telegram es la forma más rápida y cómoda de comprar energía. No necesitas abrir el navegador ni recordar direcciones.</p>
+                
+                <ul style="margin-top: 20px;">
+                    <li><strong style="color: #0088cc;">Rápido:</strong> Todo el proceso en un solo chat.</li>
+                    <li><strong style="color: #0088cc;">Automático:</strong> La energía se delega al instante.</li>
+                    <li><strong style="color: #0088cc;">Seguro:</strong> Misma validación on-chain que la web.</li>
+                    <li><strong style="color: #0088cc;">Siempre disponible:</strong> 24/7.</li>
+                </ul>
+
+                <div style="margin-top: 30px; text-align: center;">
+                    <a href="https://t.me/TU_BOT_DE_TELEGRAM" target="_blank" style="display: inline-block; background: #0088cc; color: #fff; padding: 15px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px; box-shadow: 0 0 20px rgba(0, 136, 204, 0.4); transition: all 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                        🤖 Abrir Bot en Telegram
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         async function fetchStock() {
             const panel = document.getElementById('avail-panel');
@@ -939,19 +1031,6 @@
             el.textContent = msg;
             el.classList.add('show');
             setTimeout(() => el.classList.remove('show'), 2500);
-        }
-
-        function toggleSupport() {
-            const panel = document.getElementById('support-panel');
-            const icon = document.getElementById('support-icon');
-            if (panel.style.display === 'none' || panel.style.display === '') {
-                panel.style.display = 'block';
-                panel.style.animation = 'fadeIn 0.3s ease-in-out';
-                icon.textContent = '🔻'; 
-            } else {
-                panel.style.display = 'none';
-                icon.textContent = '🔺'; 
-            }
         }
 
         function openModal(type) {
